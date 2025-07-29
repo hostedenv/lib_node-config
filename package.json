@@ -15,10 +15,11 @@
     "prepare": "husky"
   },
   "keywords": [
-    "logger",
-    "logging",
-    "structured",
-    "nodejs"
+    "node",
+    "config",
+    "library",
+    "typescript",
+    "hostedenv"
   ],
   "author": "Cristiano Cruz <cristiano.cruz@hostedenv.com>",
   "publishConfig": {
@@ -30,6 +31,10 @@
     "url": "git+https://github.com/hostedenv/lib_node-logger.git"
   },
   "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@hostedenv/lib_node-logger": "^1.0.1",
+    "dotenv": "^17.2.1"
+  },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
