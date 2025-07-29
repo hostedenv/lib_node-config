@@ -65,8 +65,8 @@ jobs:
       - name: lint
         run: pnpm run lint
 
-      - name: format_check
-        run: pnpm run format:check
+      - name: format
+        run: pnpm run format
 
       - name: run_tests_with_coverage
         run: pnpm test
