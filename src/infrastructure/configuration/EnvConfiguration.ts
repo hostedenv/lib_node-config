@@ -193,7 +193,7 @@ export class EnvConfiguration implements IConfiguration {
   public getString(key: string): string {
     this.ensureLoaded();
     const value = this.configs[key];
-    if (!value) {
+    if (value === undefined || value === '') {
       throw new Error(`REQUIRED_ENV_MISSING: ${key}`);
     }
     return value;
@@ -235,14 +235,16 @@ export class EnvConfiguration implements IConfiguration {
    */
   public load(): IConfiguration {
     this.loaded = true;
-    Object.keys(this.configs).forEach(key => {
-      const envValue = process.env[key] || process.env[`AWS_SECRETS_${key}`];
-      if (envValue) {
+    for (const key of Object.keys(this.configs)) {
+      const envValue = process.env[key] ?? process.env[`AWS_SECRETS_${key}`];
+      if (envValue !== undefined && envValue !== '') {
         this.configs[key] = envValue;
+      } else if (this.configs[key]) {
+        continue;
       } else {
         throw new Error(`MISSING_REQUIRED_ENV: ${key}`);
       }
-    });
+    }
     return this;
   }
 

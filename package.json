@@ -1,7 +1,7 @@
 {
   "name": "@hostedenv/lib_node-config",
   "version": "1.0.1",
-  "description": "Configs library for NodeJs applications",
+  "description": "Environment configuration helper for Hostedenv Node.js services",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -28,12 +28,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hostedenv/lib_node-logger.git"
+    "url": "git+https://github.com/hostedenv/lib_node-config.git"
   },
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "dependencies": {
     "@hostedenv/lib_node-logger": "^1.0.1",
-    "dotenv": "^17.2.1"
+    "dotenv": "^17.4.2"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
